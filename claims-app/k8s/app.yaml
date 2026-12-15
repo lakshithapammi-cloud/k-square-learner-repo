@@ -1,46 +1,41 @@
-# The claims app: 2 copies behind one Service.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: claimdesk
+  name: lakshitha
+  namespace: lakshitha
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: claimdesk
+      app: lakshitha
   template:
     metadata:
       labels:
-        app: claimdesk
+        app: lakshitha
     spec:
       containers:
         - name: claimdesk
-          # Your image in your registry (ECR). Put your AWS account ID in place of
-          # YOUR_ACCOUNT_ID (the class script does it with one sed command).
-          image: YOUR_ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/dev/claimdesk:day1
-          ports:
-            - containerPort: 8000
+          image: 248754609861.dkr.ecr.ap-south-1.amazonaws.com/dev/claimdesk:lakshitha-v2
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn"]
+          args: ["app.main:app", "--host", "0.0.0.0", "--port", "8000"]
           env:
-            - name: APP_ENV
-              valueFrom:
-                configMapKeyRef:
-                  name: claimdesk-config
-                  key: APP_ENV
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
                   name: claimdesk-secret
                   key: DATABASE_URL
-            - name: ENABLE_CRASH_ENDPOINT   # class demo only
-              value: "true"
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: claimdesk
+  namespace: lakshitha
 spec:
+  type: ClusterIP
   selector:
-    app: claimdesk
+    app: lakshitha
   ports:
     - port: 80
       targetPort: 8000
+      protocol: TCP
