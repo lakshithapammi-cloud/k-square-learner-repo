@@ -36,3 +36,4 @@ HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request; ur
 
 # Preserve the original CMD from your Dockerfile
 
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"] 

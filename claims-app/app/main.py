@@ -72,11 +72,19 @@ def create_claim(claim: ClaimIn):
         ).fetchone()
     return row
 
-
 @app.get("/claims", response_model=list[Claim])
 def list_claims(limit: int = 50):
     with get_conn() as conn:
-        return conn.execute("SELECT * FROM claims ORDER BY id DESC LIMIT %s", (limit,)).fetchall()
+        claims = conn.execute(
+            "SELECT * FROM claims ORDER BY id DESC LIMIT %s",
+            (limit,)
+        ).fetchall()
+
+    for claim in claims:
+        claim["description"] = claim["description"].lower()
+
+    return claims
+
 
 
 @app.get("/claims/{claim_id}", response_model=Claim)
