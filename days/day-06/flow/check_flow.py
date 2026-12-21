@@ -22,7 +22,8 @@ TESTS = [
     ("Approved",             "Paid",                 "AI",     80000,  False),
     ("Received",             "Paid",                 "code",   5000,   False),
 
-    # YOUR TEST: add one line here for the move that must never happen (Job 2).
+    # Incomplete documents must never be bypassed to approve a claim.
+    ("Documents incomplete", "Approved", "person", 75000, False),
 ]
 
 passed = 0

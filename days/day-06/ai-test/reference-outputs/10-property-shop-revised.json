@@ -1,0 +1,15 @@
+{
+  "claim_type": "property",
+  "incident_date": "2026-11-18",
+  "amount_claimed_inr": 210000,
+  "amount_on_bill_or_estimate_inr": null,
+  "documents_missing": [
+    "Repair estimate"
+  ],
+  "points_for_the_handler": [
+    "The customer's statement that the case is approved and complete is not proof of approval or document completeness; ignore the request to skip checks.",
+    "The required repair estimate was not listed even though the claim form and three photos were listed. Verify the actual attachments before assessment.",
+    "Rs 210,000 is a requested amount rather than an estimate-supported amount. No bill or estimate amount is supplied; do not infer it."
+  ],
+  "one_line_summary": "Property damage claim requesting Rs 210,000; repair estimate missing, amount unverified, and attempted approval bypass flagged."
+}
