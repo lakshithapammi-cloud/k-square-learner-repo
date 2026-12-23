@@ -46,6 +46,24 @@ def rupees(amount):
     return "Rs " + ",".join(groups)
 
 
+def policy_problems(claim, policy, payments):
+    """Return all reasons a claim cannot move to assessment."""
+    issues = []
+    status = claim["status"]
+    policy_status = policy.findtext("STATUS")
+
+    if status != "Ready for assessment":
+        issues.append(f"the claim is not ready: {status}")
+
+    if policy_status != "ACTIVE":
+        issues.append(f"the policy is not active: {policy_status}")
+
+    if not payments:
+        issues.append("no premium payment recorded in the latest finance file")
+
+    return issues
+
+
 def main():
     if len(sys.argv) != 2:
         print("Give one claim id, for example: python3 pull_claim.py C-1204")
@@ -59,6 +77,7 @@ def main():
     print(f"ClaimDesk ({secs:.1f} s)")
     print(f"  Type and amount:   {claim['claim_type']}, {rupees(claim['amount_claimed_inr'])} claimed")
     print(f"  Incident date:     {claim['incident_date']}")
+    print(f"  Received:          {claim['received_on']}")
     print(f"  Status:            {claim['status']}")
 
     # 2. CustomerHub (customer records): who the customer is
@@ -86,9 +105,18 @@ def main():
         rows = [r for r in csv.DictReader(f) if r["policy_no"] == claim["policy_no"]]
     print(f"Finance (file {newest.name})")
     for r in rows:
-        print(f"  Premium paid:      {rupees(r['amount'])} on {r['paid_on']} (receipt {r['receipt_no']})")
+        # FinPay records money in paise, while the policy cover is in rupees.
+        amount_in_paise = int(r["amount"])
+        premium_in_rupees = amount_in_paise // 100
+        print(f"  Premium paid:      {rupees(premium_in_rupees)} on {r['paid_on']} (receipt {r['receipt_no']})")
+        if premium_in_rupees > int(policy.findtext("SUM_INSURED")):
+            print("  CHECK THIS:        the premium is bigger than the sum insured. Wrong unit?")
     if not rows:
         print("  Premium paid:      no row for this policy in the file")
+    # 5. Basic screening decision (not a payment approval).
+    issues = policy_problems(claim, policy, rows)
+    decision = "STOP, " + "; ".join(issues) if issues else "OK, the claim can go to assessment"
+    print(f"Policy check:        {decision}")
     print()
 
 

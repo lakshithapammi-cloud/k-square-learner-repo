@@ -1,15 +1,11 @@
 # Message to Farhan Ali, IT Manager
 
-Write a short message (8 to 12 lines) to Farhan about what you found. It should be easy to say yes to.
+Hi Farhan,
 
-**A good message:**
+Thank you for the guide. While connecting the four systems in our read-only test, we noticed a few details that may have changed since 2022.
+- The Finance guide uses rupees. `grep MM-POL-23310 finance-drop/premiums_paid_2026-12-22.csv` returned 1845000, equivalent to Rs 18,450 if it is paise. Could you confirm the amount unit?
+- The guide says both policy dates agree. `python3 pull_claim.py C-1208` returns 2021-10-01 and 01/10/2026. Is PolicyMaster the correct date to use for coverage decisions?
+- The guide lists 60 calls per minute, but `python3 check_limit.py` stopped answering at call 11 in both runs. Can we confirm the shared request limit before building our integration?
+- Could we use read-only test access to the APIs and finance export for the next two weeks, until 6 January 2027?
 
-- Starts with thanks, and what you were doing.
-- Gives each mismatch as a fact: what the guide says, what you saw, and how he can check it in one minute.
-- Does not blame anyone. Guides get old.
-- Asks one clear question for each mismatch.
-- Asks for nothing more than you need (read-only, a test copy, an end date).
-
----
-
-> _Your message here._
+Thanks for helping us check these details.
